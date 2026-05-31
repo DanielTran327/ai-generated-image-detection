@@ -1,0 +1,111 @@
+# configs/config.yaml
+
+hardware:
+  ram_gb: 16
+  vram_gb: 8
+  cpu_cores: 16
+
+data:
+  root: "data/artifact"
+  secondary: "data/faces_140k"
+  img_size: 224            
+  # RAM-SAFE settings
+  num_workers: 4           
+  prefetch_factor: 2        
+  pin_memory: true          
+  persistent_workers: true  
+  cache_images: false      
+
+augmentation:
+  level: "medium"
+  use_mixup: true
+  mixup_alpha: 0.2
+  use_cutmix: true
+  cutmix_alpha: 1.0
+  label_smoothing: 0.05
+
+# Model 
+models:
+  baseline_cnn:
+    lr: 1.0e-3
+    weight_decay: 1.0e-4
+    epochs: 30
+    batch_size: 96          
+    img_size: 224
+    warmup_epochs: 0
+    patience: 8
+    amp: true
+    ema: false
+    mixup: false
+    pretrained: false
+    grad_accum: 1
+
+  resnet50:
+    lr: 5.0e-5
+    weight_decay: 1.0e-4
+    epochs: 35
+    batch_size: 48          
+    img_size: 224
+    warmup_epochs: 3
+    patience: 10
+    amp: true
+    ema: true
+    mixup: true
+    pretrained: true
+    grad_accum: 1           
+
+  efficientnet_b4:         
+    lr: 3.0e-5
+    weight_decay: 1.0e-4
+    epochs: 40
+    batch_size: 24          
+    img_size: 380           
+    warmup_epochs: 5
+    patience: 12
+    amp: true               
+    ema: true
+    mixup: true
+    pretrained: true
+    grad_accum: 2           
+
+  convnext_base:
+    lr: 2.0e-5
+    weight_decay: 0.05
+    epochs: 35
+    batch_size: 32          
+    img_size: 224
+    warmup_epochs: 5
+    patience: 10
+    amp: true
+    ema: true
+    mixup: true
+    pretrained: true
+    grad_accum: 2           
+
+  freq_attention_net:
+    lr: 8.0e-4
+    weight_decay: 1.0e-4
+    epochs: 30
+    batch_size: 48
+    img_size: 224
+    warmup_epochs: 0
+    patience: 8
+    amp: true
+    ema: false
+    mixup: false
+    pretrained: false
+    grad_accum: 1
+
+checkpoint:
+  save_every_n_epochs: 1   
+  keep_last_n: 3           
+  save_best: true         
+  resume: true             
+
+demo:
+  default_model: "efficientnet_b4"
+  checkpoint_dir: "outputs"
+  img_size: 224
+  confidence_threshold: 0.5
+  port: 7860
+  show_gradcam: true

@@ -1,0 +1,40 @@
+# requirements.txt
+# Hardware: RTX 5060 8GB | i7-14650HX | 16GB RAM
+# ─────────────────────────────────────────────────────────────
+# BƯỚC 1: Cài PyTorch với CUDA 12.4 (RTX 5060 / Blackwell)
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cu124
+#
+# BƯỚC 2: Cài các package còn lại
+#   pip install -r requirements.txt
+# ─────────────────────────────────────────────────────────────
+
+# Model library
+timm>=1.0.3
+
+# Data & augmentation
+numpy>=1.26.0
+pillow>=10.0.0
+opencv-python>=4.9.0
+albumentations>=1.4.0
+
+# Metrics
+scikit-learn>=1.4.0
+
+# Visualization
+matplotlib>=3.8.0
+seaborn>=0.13.0
+
+# Terminal UI
+rich>=13.7.0
+
+# GradCAM
+grad-cam>=1.5.0
+
+# Demo
+gradio>=4.25.0
+
+# Config
+pyyaml>=6.0.1
+
+# Dataset download (optional)
+# kaggle>=1.6.0
