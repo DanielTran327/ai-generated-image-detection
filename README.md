@@ -136,7 +136,7 @@ kaggle datasets download -d awsaf49/artifact-dataset -p data/ --unzip
 ```
 
 ### Option 2: Manual download
-- ArtiFact (15GB): https://www.kaggle.com/datasets/awsaf49/artifact-dataset
+- ArtiFact (31.58GB): https://www.kaggle.com/datasets/awsaf49/artifact-dataset
 
 ### Organize dataset structure (run once after download)
 
